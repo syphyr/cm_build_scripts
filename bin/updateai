@@ -1,37 +1,44 @@
 cd $HOME/src
 
+echo "Updating Ollama"
 cd ollama/ollama
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/main
 git rebase
 
+echo "Updating Stable Diffusion"
 cd ../../stable-diffusion/stable-diffusion.cpp
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/master
 git rebase
 git submodule update --init --recursive
 
+echo "Updating Searxng"
 cd ../../searxng/searxng
 sudo chown -R delta:delta core-config
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/master
 git rebase
 
+echo "Updating Kokoro-FastAPI"
 cd ../../kokoro-fastapi/Kokoro-FastAPI/
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/master
 git rebase
 
+echo "Updating Open-webUI"
 cd ../../open-webui/open-webui
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/main
 git rebase
 
+echo "Updating Hollama"
 cd ../../hollama/hollama
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/main
 git rebase
 
+echo "Updating LibreChat"
 cd ../../librechat/LibreChat
 git fetch
 git log --pretty="%C(yellow)%h %C(green)(%cr) %C(red)(%ar) %C(white)%s %C(blue)(%an)" -10 origin/main

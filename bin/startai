@@ -114,7 +114,7 @@ docker run -d \
     -v /usr/share/vulkan/icd.d:/usr/share/vulkan/icd.d:ro \
     -v /etc/vulkan/icd.d:/etc/vulkan/icd.d:ro \
     -v /home/delta/src/sd-models:/models \
-    -p 0.0.0.0:7860:1234 \
+    -p 0.0.0.0:7860:8368 \
     -e GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1 \
     -e GGML_VK_YIELD=1 \
     -e GGML_VK_VISIBLE_DEVICES=0 \
@@ -125,7 +125,7 @@ docker run -d \
     -t 6 \
     --batch-count 1 \
     --backend vulkan0 \
-    --cors-origins http://stable-diffusion-vulkan:1234
+    --cors-origins http://stable-diffusion-vulkan:8368
 
 # 5. KOKORO TTS BACKEND (CPU Optimized via Pre-built Registry)
 docker run -d \
@@ -176,7 +176,7 @@ start_open_webui() {
         -e RAG_EMBEDDING_MODEL=all-minilm:l6-v2 \
         -e ENABLE_IMAGE_GENERATION=true \
         -e IMAGE_GENERATION_ENGINE=automatic1111 \
-        -e AUTOMATIC1111_BASE_URL=http://stable-diffusion-vulkan:1234 \
+        -e AUTOMATIC1111_BASE_URL=http://stable-diffusion-vulkan:8368 \
         -e IMAGE_GENERATION_MODEL="DreamShaper8_LCM.safetensors" \
         -e AUDIO_TTS_ENGINE=openai \
         -e AUDIO_TTS_OPENAI_API_BASE_URL=http://kokoro-fastapi:8880/v1 \
@@ -259,9 +259,9 @@ start_librechat() {
         -e JWT_REFRESH_SECRET=fbf8c11af12eb16e4b39e921c520bbb879d45205d62b87d2a2ae08513cbba6e9 \
         -e METRICS_SECRET="$(openssl rand -hex 16)" \
         -e IMAGE_GEN_OAI_API_KEY=sk-1234 \
-        -e IMAGE_GEN_OAI_BASEURL=http://stable-diffusion-vulkan:1234/v1 \
+        -e IMAGE_GEN_OAI_BASEURL=http://stable-diffusion-vulkan:8368/v1 \
         -e IMAGE_GEN_OAI_MODEL=DreamShaper8_LCM.safetensors \
-        -e SD_WEBUI_URL=http://stable-diffusion-vulkan:1234 \
+        -e SD_WEBUI_URL=http://stable-diffusion-vulkan:8368 \
         -e DEBUG_LOGGING=false \
         --restart always \
         librechat:latest
